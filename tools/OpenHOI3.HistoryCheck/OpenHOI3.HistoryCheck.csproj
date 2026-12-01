@@ -5,7 +5,7 @@
     "wiki of a playthrough" would want - every unit, battle, leader, war and country's changes - only observing, the
     midnight hashes those of a playback without it. It packs what it captured a year a block, as the battle record is
     packed (CCombatReportBlock), and says per year how many events of each type, how big packed, and what the capture
-    cost in time and memory. Results and method: the experiment's report, kept outside the repository.
+    cost in time and memory. Results and method: REPORT.md beside this file.
 
     Usage: OpenHOI3.HistoryCheck <install folder> <until year> replay=FILE [enhanced] [hash] [nomoves]
   -->
