@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
+using System.IO;
 using System.Linq;
 using OpenHOI3.Content;
 using OpenHOI3.Content.Clausewitz;
@@ -35,7 +36,7 @@ internal static class CHeadlessTrial
 	{
 		if (args.Length < 2)
 		{
-			Console.Error.WriteLine("usage: OpenHOI3.SaveCheck headless <install folder> [until year or date] [from=DATE] [savegame ...] [inspect=TAG] [hash] [inturn] [enhanced] [without=FIX ...] [record=FILE | replay=FILE]");
+			Console.Error.WriteLine("usage: OpenHOI3.SaveCheck headless <install folder> [until year or date] [from=DATE] [savegame ...] [inspect=TAG] [hash] [inturn] [enhanced] [without=FIX ...] [record=FILE | replay=FILE] [saves=FOLDER]");
 			return 2;
 		}
 		// from=1941.6.22: the new game made at that date, as the lobby's bookmark of it makes it (bookmarks.md, section 3).
@@ -183,6 +184,28 @@ internal static class CHeadlessTrial
 		int luaFailuresBefore = scripts.Failures;
 
 		Snapshot(state);
+		// saves=FOLDER: the game saved as the client saves it at the start and on each 1 January, <year>.hoi3, each with
+		// its size and the recording's size on disk at that moment; the time it takes is not counted in the year's.
+		string? savesTo = args.FirstOrDefault(a => a.StartsWith("saves=", StringComparison.Ordinal))?["saves=".Length..];
+		void SaveYear()
+		{
+			if (savesTo is null)
+			{
+				return;
+			}
+			Directory.CreateDirectory(savesTo);
+			string path = Path.Combine(savesTo, $"{state.Date.Year}.hoi3");
+			var writing = Stopwatch.StartNew();
+			OpenHOI3.Content.Saves.CSaveFiles.Write(state, localisation.Localise, path);
+			string recording = "";
+			if (recordTo is not null && replayFile is not null)
+			{
+				replayFile.Flush();
+				recording = $", recording {new FileInfo(recordTo).Length} bytes";
+			}
+			Console.WriteLine($"SAVE {state.Date} {new FileInfo(path).Length} bytes, written in {writing.ElapsedMilliseconds} ms{recording}");
+		}
+		SaveYear();
 		var clock = Stopwatch.StartNew();
 		var yearClock = Stopwatch.StartNew();
 
@@ -251,6 +274,7 @@ internal static class CHeadlessTrial
 					yearTimes.Add((before.Year, yearClock.ElapsedMilliseconds));
 					Console.WriteLine($"   {before.Year} run in {yearClock.ElapsedMilliseconds / 1000.0:0.0} s; the Lua's errors so far " +
 						$"{scripts.Failures - luaFailuresBefore}");
+					SaveYear();
 					yearClock.Restart();
 				}
 			}
