@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    An experiment, not a part of the game: plays a recording back (docs/replay.md) and captures, as it goes, the history a
+    "wiki of a playthrough" would want - every unit, battle, leader, war and country's changes - only observing, the
+    midnight hashes those of a playback without it. It packs what it captured a year a block, as the battle record is
+    packed (CCombatReportBlock), and says per year how many events of each type, how big packed, and what the capture
+    cost in time and memory. Results and method: the experiment's report, kept outside the repository.
+
+    Usage: OpenHOI3.HistoryCheck <install folder> <until year> replay=FILE [enhanced] [hash] [nomoves]
+  -->
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <RootNamespace>OpenHOI3.HistoryCheck</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../../lib/OpenHOI3.Sim/OpenHOI3.Sim.csproj" />
+    <ProjectReference Include="../../lib/OpenHOI3.Content/OpenHOI3.Content.csproj" />
+    <ProjectReference Include="../../lib/OpenHOI3.Lua/OpenHOI3.Lua.csproj" />
+  </ItemGroup>
+
+</Project>
