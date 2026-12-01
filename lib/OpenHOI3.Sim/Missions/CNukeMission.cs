@@ -195,7 +195,7 @@ public static class CNukeMission
 		if (CMovementRules.IsLandUnit(unit))
 		{
 			CCombatDamage.Take(state, unit, Share(state) * CUnitTotals.FullStrength(unit).Raw / 1000, Overwhelming);
-			CCombatDamage.SettleUnit(state, unit);
+			CCombatDamage.SettleUnit(state, unit, ELossCause.Nuke);
 			return;
 		}
 		foreach (CSubUnit part in unit.SubUnits)
@@ -206,7 +206,7 @@ public static class CNukeMission
 		if (unit.Kind == EUnitKind.Air)
 		{
 			Transport.CTransport.LayCarriedDamage(state, unit);
-			CCombatDamage.SettleUnit(state, unit);
+			CCombatDamage.SettleUnit(state, unit, ELossCause.Nuke);
 			return;
 		}
 		CNavalLosses.SettleOutOfBattle(state, unit);

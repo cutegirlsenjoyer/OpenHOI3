@@ -158,6 +158,7 @@ public static class CAttrition
 				// What the day's attrition costs to put back, for the manpower tooltip (CManpowerRecord).
 				owner.ManpowerRecord.AttritionToday += Economy.CManpowerRecord.Price(brigade, brigade.Strength.Raw - left);
 			}
+			CStrengthTrace.Lost(state, brigade, brigade.Strength.Raw - left, ELossCause.Attrition);
 			brigade.Strength = new CFixedPoint(left);
 			if (brigade.Strength > brigade.Highest)
 			{

@@ -95,9 +95,10 @@ public static class CCombatDamage
 	/// <summary>
 	/// The end of the hour for one unit: its brigades are settled, some of the men lost
 	/// come back to its country, the country loses officers by them, and the unit
-	/// shatters if what it has left is under its threshold. Answers the men lost.
+	/// shatters if what it has left is under its threshold. Answers the men lost. <paramref name="cause"/> is what a tool's
+	/// <see cref="CGameState.StrengthLostTrace"/> is told: a battle's, or a bombing's or a nuclear bomb's settling.
 	/// </summary>
-	public static long SettleUnit(CGameState state, CUnit unit)
+	public static long SettleUnit(CGameState state, CUnit unit, ELossCause cause = ELossCause.Combat)
 	{
 		long men = 0;
 		// An enhanced game's record of the unit's damage in its battle: what the settling really takes off it.
@@ -114,6 +115,7 @@ public static class CCombatDamage
 		}
 		foreach (CSubUnit subUnit in unit.SubUnits)
 		{
+			CStrengthTrace.Lost(state, subUnit, StrengthToBeTaken(subUnit), cause);
 			men += Settle(subUnit);
 		}
 		if (recorded)

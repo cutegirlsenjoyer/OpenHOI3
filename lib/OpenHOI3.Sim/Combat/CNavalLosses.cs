@@ -42,6 +42,7 @@ public static class CNavalLosses
 				long strength = Math.Min(ship.PendingStrengthDamage, ship.Strength.Raw);
 				long organisation = Math.Min(ship.PendingOrganisationDamage, ship.Organisation.Raw);
 				ship.Strength = new CFixedPoint(ship.Strength.Raw - strength);
+				Units.CStrengthTrace.Lost(state, ship, strength, Units.ELossCause.Combat);
 				ship.Organisation = new CFixedPoint(ship.Organisation.Raw - organisation);
 				ship.PendingStrengthDamage = 0;
 				ship.PendingOrganisationDamage = 0;
@@ -61,6 +62,7 @@ public static class CNavalLosses
 		for (int i = fleet.SubUnits.Count - 1; i >= 0; i--)
 		{
 			CSubUnit ship = fleet.SubUnits[i];
+			Units.CStrengthTrace.Lost(state, ship, Math.Min(ship.PendingStrengthDamage, ship.Strength.Raw), Units.ELossCause.Nuke);
 			ship.Strength = new CFixedPoint(ship.Strength.Raw - Math.Min(ship.PendingStrengthDamage, ship.Strength.Raw));
 			ship.Organisation = new CFixedPoint(ship.Organisation.Raw - Math.Min(ship.PendingOrganisationDamage, ship.Organisation.Raw));
 			ship.PendingStrengthDamage = 0;

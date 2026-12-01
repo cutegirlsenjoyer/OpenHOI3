@@ -820,6 +820,12 @@ public sealed class CGameState
 	public Action<Units.CUnit>? UnitRemovedTrace { get; set; }
 
 	/// <summary>
+	/// Told of every loss of strength of a brigade, ship or air wing, how much in thousandths and why, as it is taken
+	/// (<see cref="Units.CStrengthTrace"/>), for a tool keeping a game's losses by cause. Null in a game. Changes nothing.
+	/// </summary>
+	public Action<Units.CSubUnit, long, Units.ELossCause>? StrengthLostTrace { get; set; }
+
+	/// <summary>
 	/// Told the points of a new game's first days as they are reached - before and after each of the two days - so that a
 	/// tool can look at the game there. Only a tool sets it (<c>OpenHOI3.SaveCheck firstdays ... points=</c>).
 	/// </summary>

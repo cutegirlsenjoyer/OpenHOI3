@@ -88,6 +88,7 @@ public static class CUnitUpkeep
 				// What the day's rotation costs to put back, for the manpower tooltip (CManpowerRecord).
 				owner.ManpowerRecord.RotationToday += Economy.CManpowerRecord.Price(subUnit, subUnit.Strength.Raw - left);
 			}
+			CStrengthTrace.Lost(state, subUnit, subUnit.Strength.Raw - left, ELossCause.Rotation);
 			subUnit.Strength = new CFixedPoint(left);
 			if (subUnit.Strength > subUnit.Highest)
 			{

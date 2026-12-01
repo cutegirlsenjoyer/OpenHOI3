@@ -266,6 +266,7 @@ public static class CCombatRetreat
 		{
 			long most = brigade.Stats[CSubUnitType.MaxStrength].Raw;
 			long left = System.Math.Max(0, System.Math.Min(most, brigade.Strength.Raw * ShatteredStrength / CFixedPoint.Scale));
+			Units.CStrengthTrace.Lost(state, brigade, brigade.Strength.Raw - left, Units.ELossCause.Shattered);
 			brigade.Strength = new CFixedPoint(left);
 			if (brigade.Highest.Raw < left)
 			{

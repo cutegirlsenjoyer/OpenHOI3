@@ -413,6 +413,7 @@ public static class CBombing
 					{
 						long before = wing.Strength.Raw;
 						CCombatDamage.Settle(wing);
+						Units.CStrengthTrace.Lost(state, wing, before - wing.Strength.Raw, Units.ELossCause.Bombing);
 						lost += before - wing.Strength.Raw;
 					}
 					break;
@@ -422,7 +423,7 @@ public static class CBombing
 					lost += (ships - unit.SubUnits.Count) * CFixedPoint.Scale;
 					break;
 				default:
-					lost += CCombatDamage.SettleUnit(state, unit);
+					lost += CCombatDamage.SettleUnit(state, unit, Units.ELossCause.Bombing);
 					break;
 			}
 		}
@@ -438,6 +439,7 @@ public static class CBombing
 			long strength = System.Math.Min(ship.PendingStrengthDamage, ship.Strength.Raw);
 			long organisation = System.Math.Min(ship.PendingOrganisationDamage, ship.Organisation.Raw);
 			ship.Strength = new CFixedPoint(ship.Strength.Raw - strength);
+			Units.CStrengthTrace.Lost(state, ship, strength, Units.ELossCause.Bombing);
 			ship.Organisation = new CFixedPoint(ship.Organisation.Raw - organisation);
 			ship.PendingStrengthDamage = 0;
 			ship.PendingOrganisationDamage = 0;
